@@ -47,8 +47,6 @@ button.sub{background:transparent;color:var(--ac);border:1px solid var(--bd);fon
 .sitehdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--bd)}
 .sitehdr .in{max-width:640px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-size:1.05rem;font-weight:700;margin:0 auto 0 0}
-#hnav{display:flex;gap:6px;flex-wrap:wrap}
-#hnav a{color:var(--ac);text-decoration:none;font-size:.85rem;padding:4px 10px;border:1px solid var(--bd);border-radius:99px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 details.card summary{cursor:pointer;font-weight:600}
@@ -64,19 +62,50 @@ details.inner>summary{cursor:pointer;font-weight:600}
 .badge{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:1px 10px;font-size:.78rem;margin-left:6px;font-weight:400;color:var(--sub)}
 .quiz{margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px}
 .quiz summary{cursor:pointer}
+main[hidden]{display:none}
+.zbar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden}
+#zfill{height:100%;width:0;background:var(--ac);transition:width .4s}
+.zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.zc{border:1px solid var(--bd);border-radius:12px;padding:12px 4px;text-align:center;background:var(--card);cursor:pointer;font:inherit;color:var(--tx);line-height:1.35}
+.zc .em{font-size:1.9rem;display:block}
+.zc .nm{font-size:.78rem;display:block;margin-top:2px;word-break:break-all}
+.zc .st{font-size:.7rem;color:var(--sub);display:block;margin-top:2px}
+.zc.off{opacity:.5}.zc.off .em{filter:grayscale(1)}
+.zc.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.zc.sel{outline:2px solid #2a7de1}
+.hamb{background:transparent;color:var(--tx);border:1px solid var(--bd);padding:6px 8px;display:flex;align-items:center;border-radius:10px}
+#hnav{display:none;position:absolute;right:16px;top:100%;margin-top:6px;min-width:180px;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;flex-direction:column}
+#hnav.open{display:flex}
+#hnav a{color:var(--tx);text-decoration:none;font-size:1rem;padding:12px 14px;border-radius:8px}
+#hnav a:hover,#hnav a:active{background:var(--bg)}
+.quizbox{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.zc .zph{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
+.homebtn{display:block;width:100%;text-align:left;margin-top:12px;padding:18px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;font-weight:400;cursor:pointer}
+.homebtn b{display:block;font-size:1.15rem}
+.homebtn span{display:block;margin-top:4px;color:var(--sub);font-size:.85rem}
+.homebtn.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.homebtn.primary span{color:inherit;opacity:.85}
 </style>
 </head>
 <body>
 <header class="sitehdr"><div class="in">
-  <h1 class="brand">外来種目撃情報報告サイト</h1>
-  <nav id="hnav" aria-label="ページ内メニュー">
-    <a href="#sec-map" data-to="sec-map">地図</a>
+  <h1 class="brand" style="cursor:pointer">外来種目撃情報報告サイト</h1>
+  <button id="hamb" class="hamb" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="hnav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+  <nav id="hnav" aria-label="メニュー">
+    <a href="#home" data-to="home">ホーム</a>
     <a href="#sec-form" data-to="sec-form">報告する</a>
     <a href="#sec-list" data-to="sec-list">報告一覧</a>
+    <a href="#zukan" data-to="zukan">図鑑</a>
   </nav>
 </div></header>
-<main>
-<p class="lead">池袋・大塚・巣鴨・目白…豊島区で見かけた生きものや植物を記録して、まちのみんなで共有しよう。</p>
+<main id="view-home">
+  <p class="lead" style="margin-top:12px">池袋・大塚・巣鴨・目白…豊島区で見かけた生きものや植物を報告して、まちのみんなで共有しよう。</p>
+  <button class="homebtn primary" data-to="sec-form" type="button"><b>報告する</b><span>見かけた外来種を報告して地図に記録します</span></button>
+  <button class="homebtn" data-to="sec-list" type="button"><b>報告一覧</b><span>みんなの報告を見れます</span></button>
+  <button class="homebtn" data-to="zukan" type="button"><b>図鑑</b><span>外来種を報告して図鑑を埋めよう！</span></button>
+</main>
+<main id="view-main" hidden>
+<p class="lead">池袋・大塚・巣鴨・目白…豊島区で見かけた生きものや植物を報告して、まちのみんなで共有しよう。</p>
 <div id="status" class="note"></div>
 
 <section class="card" id="searchcard">
@@ -103,7 +132,6 @@ details.inner>summary{cursor:pointer;font-weight:600}
     <button class="sub" id="zin" type="button">＋</button>
     <button class="sub" id="zout" type="button">－</button>
     <button class="sub" id="zreset" type="button">全体</button>
-    <button class="sub" id="zsugamo" type="button">巣鴨へ</button>
     <span class="meta">区境の形：国土地理院の白地図をもとに作成。駅（白丸）・名所（緑の輪）の位置は概略です</span>
   </div>
   <div id="pininfo" class="meta">ピンをタップすると詳細が出ます。</div>
@@ -117,7 +145,7 @@ details.inner>summary{cursor:pointer;font-weight:600}
       <input id="cnt" type="number" min="1" value="1"></div>
   </div>
   <details class="inner" id="spinfo" open>
-    <summary id="spsum">📖 この生きものについて</summary>
+    <summary id="spsum">この生きものについて</summary>
     <div id="spbody"></div>
   </details>
   <label for="place">場所（駅名・名所名・住所（例：巣鴨3-14-1）・区立学校名を入れるとピンが立ちます。地図のタップでも指定できます）</label>
@@ -130,9 +158,13 @@ details.inner>summary{cursor:pointer;font-weight:600}
   <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <label for="memo">メモ（大きさ、様子など）</label>
   <textarea id="memo" rows="3" maxlength="300"></textarea>
+  <label for="photo">写真（任意）</label>
+  <input id="photo" type="file" accept="image/*">
+  <div id="pprev" class="meta" style="margin-top:6px"></div>
+  <div class="meta">顔、車のナンバー、家の表札や番地が写らないようにしてください。写真の撮影場所の情報は使わず、地図のピンの位置だけを記録します。</div>
   <div class="actions">
     <button class="sub" id="geo" type="button">📍 現在地を入れる</button>
-    <button class="main" id="send" type="button">記録する</button>
+    <button class="main" id="send" type="button">報告する</button>
   </div>
   <div id="msg" class="meta" style="margin-top:8px"></div>
 </section>
@@ -145,26 +177,63 @@ details.inner>summary{cursor:pointer;font-weight:600}
 <p class="meta">※ 特定外来生物（ヒアリ等）の疑いがあるものは、触らず、自治体や環境省の窓口へ連絡してください。</p>
 <p class="meta">住所からの位置：位置参照情報（大字・町丁目レベル 2025年版、ファイル名 13116_2025.csv）国土交通省 から、豊島区の町丁目ごとの代表点を本ページに組み込んで利用しています（加工：本ページの作成者）。区境の形：国土地理院の白地図をもとに作成。住所検索：国土地理院の住所検索API。</p>
 </main>
+<main id="view-zukan" hidden>
+  <h2 style="font-size:1.25rem;margin:8px 0 4px">📖 外来種図鑑</h2>
+  <p class="lead" id="zprog" style="margin-bottom:8px"></p>
+  <div class="zbar"><div id="zfill"></div></div>
+  <div id="zerr" class="note" style="margin:8px 0"></div>
+  <div id="zgrid" class="zgrid"></div>
+  <section class="card" id="zinfo" hidden style="margin-top:14px"></section>
+  <details class="card" id="zcode" style="margin-top:14px">
+    <summary>🔑 図鑑コード（引き継ぎ用）</summary>
+    <div class="meta" style="margin-top:8px">このコードをメモしておくと、スマホを変えたり、ブラウザのデータを消したりしても、図鑑を元に戻せます。他の人には教えないでください。</div>
+    <div id="zcodev" style="font-family:ui-monospace,monospace;font-size:1.1rem;margin:10px 0;letter-spacing:.05em">・・・・・・・・・・・・・・・・</div>
+    <div class="actions" style="margin-top:0">
+      <button class="sub" id="zshow" type="button">コードを表示</button>
+      <button class="sub" id="zcopy" type="button">コピー</button>
+    </div>
+    <label for="zrest">別の端末のコードを入力して、図鑑を戻す</label>
+    <input id="zrest" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+    <button class="sub" id="zrestb" type="button" style="margin-top:8px">この図鑑に戻す</button>
+    <div id="zmsg" class="meta" style="margin-top:8px"></div>
+  </details>
+  <p class="meta" style="margin-top:14px">「発見」は、このサイトで、あなたが実際に報告した種類です。</p>
+</main>
+<p class="meta" style="max-width:640px;margin:0 auto;padding:0 16px 28px">版：2026-12-14-D</p>
 <script>
 /* ===== 設定：setup.sql を実行したあと、次の2行を自分の値に書き換えます ===== */
-const SB_URL="https://YOUR-PROJECT-ID.supabase.co";
-const SB_KEY="YOUR-ANON-PUBLIC-KEY";
+const SB_URL="https://spyzofkgeojbxwiygbtv.supabase.co";
+const SB_KEY="sb_publishable_4013Lbv4aM4SRQaDvns2rQ_ygj4xlYe";
 /* ===================================================================== */
 const configured=!/YOUR-/.test(SB_URL+SB_KEY);
-const SBH={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
+const SBH=SB_KEY.startsWith("sb_")?{apikey:SB_KEY}:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
+const photoUrl=p=>SB_URL+"/storage/v1/object/public/photos/"+encodeURIComponent(p);
+function photoEl(p){
+  const a=document.createElement("a");a.href=photoUrl(p);a.target="_blank";a.rel="noopener";a.style.cssText="display:block;margin-top:8px";
+  const im=document.createElement("img");im.src=photoUrl(p);im.alt="報告された写真";im.loading="lazy";
+  im.style.cssText="max-width:100%;max-height:220px;border-radius:8px;display:block";a.appendChild(im);return a}
+async function sbUpload(blob){
+  const name=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)+".jpg";
+  const r=await fetch(SB_URL+"/storage/v1/object/photos/"+name,{method:"POST",headers:{...SBH,"Content-Type":"image/jpeg","x-upsert":"false"},body:blob});
+  if(!r.ok)throw new Error("写真の保存に失敗（HTTP "+r.status+"）");
+  return name}
 async function sbList(){
   const r=await fetch(SB_URL+"/rest/v1/sightings?select=*&order=ts.desc&limit=500",{headers:SBH});
   if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
 async function sbAdd(x){
   const body={ts:x.ts,species:x.species,num:x.count,seen_on:x.date||new Date().toISOString().slice(0,10),place:x.place||null,nick:x.nick||null,memo:x.memo||null,lat:x.lat,lng:x.lng,area:x.area||null};
-  const r=await fetch(SB_URL+"/rest/v1/sightings",{method:"POST",headers:{...SBH,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(body)});
+  if(x.photo)body.photo_path=x.photo;
+  try{body.collector=await myHash()}catch(e){}
+  const post=b=>fetch(SB_URL+"/rest/v1/sightings",{method:"POST",headers:{...SBH,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(b)});
+  let r=await post(body);
+  if(!r.ok&&r.status===400&&body.collector){delete body.collector;r=await post(body)}
   if(!r.ok)throw new Error("HTTP "+r.status)}
 async function reload(){
   try{
     const rows=await sbList();
-    items=rows.map(r=>({ts:r.ts,species:r.species,count:r.num,place:r.place||"",date:r.seen_on,nick:r.nick||"",memo:r.memo||"",lat:r.lat,lng:r.lng,area:r.area||"",_id:r.id}));
+    items=rows.map(r=>({ts:r.ts,species:r.species,count:r.num,place:r.place||"",date:r.seen_on,nick:r.nick||"",memo:r.memo||"",lat:r.lat,lng:r.lng,area:r.area||"",photo:r.photo_path||"",_id:r.id}));
     $("status").textContent="";render();
-  }catch(e){$("status").textContent="データを読み込めませんでした。しばらくしてから開き直してください。"}}
+  }catch(e){$("status").textContent="データを読み込めませんでした（"+(e&&e.message?e.message:"通信エラー")+"）。しばらくしてから開き直してください。"}}
 const SPECIES=["アライグマ","ハクビシン","ネズミ","ミシシッピアカミミガメ","アメリカザリガニ","ヒアリ","セアカゴケグモ","クビアカツヤカミキリ","オオキンケイギク","その他"];
 const SPNOTE={"アライグマ":"特定外来生物。エサを与えたり触ったりせず、許可なく捕獲もしないでください。","ハクビシン":"外来種（特定外来生物ではありません）。触らず、許可なく捕獲しないでください。","ネズミ":"ドブネズミ・クマネズミなど。法律上の特定外来生物ではありませんが、増減の把握のために記録します。","ミシシッピアカミミガメ":"条件付特定外来生物。飼育はできますが、野外に放すことは禁止です。","アメリカザリガニ":"条件付特定外来生物。飼育はできますが、野外に放すことは禁止です。","ヒアリ":"特定外来生物。素手で触らず、見つけたら自治体や環境省へ連絡してください。","セアカゴケグモ":"特定外来生物。咬まれる危険があるので、素手で触らないでください。","クビアカツヤカミキリ":"特定外来生物。サクラなどの樹木を枯らすため、見つけたら自治体へ連絡してください。","オオキンケイギク":"特定外来生物。栽培や運搬は禁止されています。黄色い花で、道ばたや空き地に咲きます。","その他":"上にない外来種は、メモ欄に名前や特徴を書いてください。"};
 const $=id=>document.getElementById(id);
@@ -180,20 +249,20 @@ const SPINFO={
 "セアカゴケグモ":{e:"🕷️",kind:"特定外来生物",look:"黒い体で、メスは背中に赤い模様があります。",life:"日当たりがよく暖かい、すき間のある場所（側溝のふたの裏、ベンチの下、プランターの裏など）にいます。",act:"素手で触らないでください。見つけたら自治体に連絡を。",fun:"目立つ赤い模様があるのはメスで、オスは小さくて地味です。",q:"赤い模様がはっきりあるのは、オスとメスのどっち？",a:"メスです。"},
 "クビアカツヤカミキリ":{e:"🪲",kind:"特定外来生物",look:"全体に黒くつやがあり、首のあたり（前胸）が赤い大きなカミキリムシ。体長は3cmほど。",life:"サクラやモモ、ウメなどの木の幹の中で幼虫が育ち、木くず混じりのフンを出します。",act:"木の根もとに木くずやフンが積もっていたら、自治体に連絡を。",fun:"名前の「クビアカ」は「首が赤い」という意味です。",q:"名前の「クビアカ」は、からだのどこが赤い？",a:"首のあたり（前胸）です。"},
 "オオキンケイギク":{e:"🌼",kind:"特定外来生物",look:"5〜7月ごろ、黄色い花を咲かせます。花びらの先は浅くギザギザに切れ込んでいます。",life:"日当たりのよい道ばたや空き地、河川敷に群れて咲き、在来の草花を押しのけてしまいます。",act:"栽培や運搬は禁止されています。抜いたときは、種が飛び散らないよう袋に入れて処分してください。",fun:"昔は、きれいな花として緑化や花壇に使われていました。",q:"オオキンケイギクの花びらの先は、どうなっている？",a:"浅くギザギザに切れ込んでいます。"},
+"アレチウリ":{e:"🌿",kind:"特定外来生物",look:"つる性の一年草。巻きひげで、まわりの草や木に絡みついて覆います。花は8〜10月ごろに咲きます。",life:"河川敷や荒れ地、道ばたなどで、一気に広がります。他の植物を覆って、光をさえぎってしまいます。",act:"栽培や運搬は禁止されています。見つけたら、触らず自治体に連絡を。抜くときは、種ができる前に、袋に入れて処分してください。",fun:"ほかの植物に巻きついて光をさえぎるので、まわりの草や低い木が育ちにくくなります。",q:"アレチウリは、何を使ってまわりの植物にからみつく？",a:"巻きひげです。"},
+"オオハンゴンソウ":{e:"🌻",kind:"特定外来生物",look:"高さ1〜3mになる多年草。7〜10月ごろ、黄色い花を咲かせ、中央がこんもりと盛り上がっています。",life:"道ばたや荒れ地、河原、湿った場所などで、群れて広がります。",act:"栽培や運搬は禁止されています。見つけたら自治体に連絡を。抜いたときは、種が飛び散らないよう、袋に入れて処分してください。",fun:"観賞用や園芸用として持ち込まれ、庭から逃げ出して広がりました。",q:"オオハンゴンソウの黄色い花の中央は、どうなっている？",a:"こんもりと盛り上がっています。"},
+"ナガミヒナゲシ":{e:"🌺",kind:"外来種（特定外来生物ではありません）",look:"春（4〜5月ごろ）に、オレンジ色の小さな花を咲かせます。花のあとに、細長い実ができます。",life:"道ばたやアスファルトのすき間、空き地など、身近な場所に生えます。種を大量に作ります。",act:"抜くときは、手袋をしてください（茎の汁でかぶれることがあります）。実ができる前に、袋に入れて処分します。",fun:"地中海のほうから来た花で、実の中に、たくさんの小さな種が入っています。",q:"ナガミヒナゲシの花は、何色？",a:"オレンジ色です。"},
+"セイタカアワダチソウ":{e:"🌾",kind:"外来種（特定外来生物ではありません）",look:"秋に、黄色い小さな花が、枝先にびっしりと集まって咲きます。高さは1〜2m以上になります。",life:"河川敷や空き地、線路ぎわなどで、大きな群れを作ります。",act:"特定外来生物ではないので、栽培の禁止はありません。ただし、どんどん広がるので、むやみに種をまかないようにしてください。",fun:"北アメリカ原産で、秋になると、黄色い花が空き地や川べりで目立つようになります。",q:"セイタカアワダチソウの花が咲くのは、何の季節？",a:"秋です。"},
 "その他":{e:"🔎",kind:"",look:"上の一覧にない生きものです。",life:"",act:"メモ欄に、名前や特徴、見た場所を書いてください。",fun:"",q:"",a:""}
 };
 function showSpNote(){
   const i=SPINFO[sp.value];const b=$("spbody");b.textContent="";
-  if(!i){$("spsum").textContent="📖 この生きものについて";return}
-  $("spsum").textContent=`${i.e} ${sp.value}について`;
+  if(!i){$("spsum").textContent="この生きものについて";return}
+  $("spsum").textContent=`${sp.value}について`;
   if(i.kind){const k=document.createElement("span");k.className="badge";k.textContent=i.kind;$("spsum").appendChild(k)}
   [["特徴・見分け方",i.look],["暮らし",i.life],["見つけたら",i.act],["豆知識",i.fun]].forEach(([t,v])=>{
     if(!v)return;const d=document.createElement("div");d.className="sprow";
     const bt=document.createElement("b");bt.textContent=t+"：";d.append(bt,document.createTextNode(v));b.appendChild(d)});
-  if(i.q){const q=document.createElement("details");q.className="quiz";
-    const s=document.createElement("summary");s.textContent="🎲 クイズ：「"+i.q+"」（タップで答え）";
-    const a=document.createElement("div");a.className="meta";a.style.marginTop="6px";a.textContent="答え："+i.a;
-    q.append(s,a);b.appendChild(q)}
 }
 sp.addEventListener("change",showSpNote);showSpNote();
 $("date").value=new Date().toISOString().slice(0,10);
@@ -212,7 +281,7 @@ function render(){
   });
   const list=$("list");list.textContent="";
   const shown=items.filter(i=>filter==="すべて"||i.species===filter);
-  if(!shown.length){const e=document.createElement("div");e.className="empty";e.textContent="まだ記録がありません。最初の1件を投稿してみよう。";list.appendChild(e);return}
+  if(!shown.length){const e=document.createElement("div");e.className="empty";e.textContent="まだ報告がありません。最初の1件を報告してみよう。";list.appendChild(e);return}
   shown.forEach(i=>{
     const d=document.createElement("div");d.className="card item"+(hl!==null&&i.ts===hl?" on":"")+(filtering()&&isMatch(i)?" hit":"");
     if(typeof i.lat==="number"&&typeof i.lng==="number"){
@@ -229,6 +298,7 @@ function render(){
     m.textContent=`${i.date}｜${i.place||"場所不明"}｜${i.nick||"匿名"}`;
     d.append(h,m);
     if(i.memo){const p=document.createElement("p");p.className="memo";p.textContent=i.memo;d.appendChild(p)}
+    if(i.photo)d.appendChild(photoEl(i.photo));
     if(typeof i.lat==="number"&&typeof i.lng==="number"){
       const p=document.createElement("div");p.className="meta";
       p.textContent=`座標: ${i.lat.toFixed(4)}, ${i.lng.toFixed(4)}`;d.appendChild(p)}
@@ -249,17 +319,18 @@ $("send").onclick=async()=>{
    if(Date.now()-last<15000){$("msg").textContent="続けて投稿するときは、少し待ってからお試しください。";return}}
   const rec={species:sp.value,count:Math.max(1,parseInt($("cnt").value)||1),place:$("place").value.trim(),
     date:$("date").value,nick:$("nick").value.trim(),memo:$("memo").value.trim(),ts:Date.now()};
+  const wasNew=Z.ready&&rec.species!=="その他"&&!Z.map[rec.species];
   if(!coord){const f=smartFind(rec.place);if(f){coord={lat:f.lat,lng:f.lng};lastArea=describe(f.lat,f.lng).text}}
   if(coord){rec.lat=coord.lat;rec.lng=coord.lng;rec.area=lastArea}
   if(!coord){$("msg").textContent="ピンが未指定です。地図をタップするか、「名前・住所から位置を探す」を押してください";return}
   try{localStorage.setItem("nick",rec.nick)}catch(e){}
   try{
-    if(configured){await sbAdd(rec);await reload()}
+    if(configured){if(photoBlob){$("msg").textContent="写真を送っています…";rec.photo=await sbUpload(photoBlob)}await sbAdd(rec);await reload()}
     else{items.unshift(rec);render()}
     try{localStorage.setItem("lastPost",String(Date.now()))}catch(e){}
-    $("msg").textContent="記録しました！";
-    $("place").value="";$("memo").value="";coord=null;autoPlace=false;drawMap();
-  }catch(e){$("msg").textContent="保存できませんでした。通信状況を確認して、もう一度お試しください。"}
+    $("msg").textContent="報告しました！"+(wasNew?"🎉 図鑑に「"+rec.species+"」が登録されました！":"");noteZ(rec);
+    $("place").value="";$("memo").value="";coord=null;autoPlace=false;photoBlob=null;$("photo").value="";$("pprev").textContent="";drawMap();
+  }catch(e){$("msg").textContent="保存できませんでした（"+(e&&e.message?e.message:"通信エラー")+"）。通信状況を確認して、もう一度お試しください。"}
 };
 
 /* ---- 豊島区 概略マップ ---- */
@@ -302,7 +373,8 @@ function setCoord(la,ln){coord={lat:la,lng:ln};const dsc=describe(la,ln);const m
 function showInfo(i){
   sel=i;hl=i.ts;drawMap();
   const b=$("pininfo");b.textContent=`${i.species} × ${i.count}｜${i.date}｜${i.place||"場所不明"}｜${i.nick||"匿名"}${i.memo?"｜"+i.memo:""} \u3000`;
-  const a=document.createElement("a");a.href=`https://www.google.com/maps?q=${i.lat},${i.lng}`;a.target="_blank";a.rel="noopener";a.textContent="Googleマップで開く";b.appendChild(a)}
+  const a=document.createElement("a");a.href=`https://www.google.com/maps?q=${i.lat},${i.lng}`;a.target="_blank";a.rel="noopener";a.textContent="Googleマップで開く";b.appendChild(a);
+  if(i.photo)b.appendChild(photoEl(i.photo))}
 function drawMap(){
   svg.style.touchAction=vb.w<799?"none":"manipulation";svg.style.cursor=vb.w<799?"grab":"";
   svg.textContent="";const s=vb.w/800;
@@ -398,7 +470,6 @@ svg.addEventListener("pointermove",e=>{
   svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)});
 const endDrag=()=>{if(!drag)return;drag=null;if(moved){drawMap();setTimeout(()=>{moved=false},0)}};
 svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
-$("zsugamo").onclick=()=>focusOn(35.7336,139.7392);
 $("zin").onclick=()=>zoom(2);$("zout").onclick=()=>zoom(0.5);
 $("zreset").onclick=()=>{vb={...FULL};svg.setAttribute("viewBox","0 0 800 530");drawMap()};
 
@@ -424,11 +495,143 @@ $("q").addEventListener("input",applyF);$("fst").onchange=applyF;$("fsp").onchan
 $("fbtn").onclick=()=>{const p=$("fpanel");p.hidden=!p.hidden;$("fbtn").setAttribute("aria-expanded",String(!p.hidden))};
 $("fclear").onclick=()=>{$("q").value="";$("fst").value="すべて";$("fsp").value="すべて";applyF()};
 
-document.querySelectorAll("#hnav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=$(a.dataset.to);if(t){if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"})}}));
+function closeMenu(){$("hnav").classList.remove("open");$("hamb").setAttribute("aria-expanded","false")}
+$("hamb").addEventListener("click",e=>{e.stopPropagation();const o=$("hnav").classList.toggle("open");$("hamb").setAttribute("aria-expanded",String(o))});
+document.addEventListener("click",e=>{if(!e.target.closest("#hnav"))closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+function navTo(to){
+  if(to==="home"||to==="zukan"){go(to);return}
+  const scroll=()=>{const t=$(to);if(t){if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"})}};
+  if(!$("view-main").hidden){scroll()}else{go("main");setTimeout(scroll,80)}}
+document.querySelectorAll("#hnav a,.homebtn").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();closeMenu();navTo(a.dataset.to)}));
+document.querySelector(".brand").addEventListener("click",()=>go("home"));
+
+/* ---- 写真（縮小してJPEGにするので、撮影場所などの情報は残りません） ---- */
+let photoBlob=null;
+async function toJpeg(file){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"})}
+  catch(e){bmp=await new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>res(im);im.onerror=()=>rej(new Error("画像を読み込めません"));im.src=u})}
+  const w0=bmp.width||bmp.naturalWidth,h0=bmp.height||bmp.naturalHeight,k=Math.min(1,1280/Math.max(w0,h0));
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w0*k));c.height=Math.max(1,Math.round(h0*k));
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  for(const q of [0.82,0.7,0.55]){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(b&&b.size<=1400000)return b}
+  throw new Error("写真が大きすぎます")}
+$("photo").addEventListener("change",async()=>{
+  const f=$("photo").files[0],pv=$("pprev");photoBlob=null;pv.textContent="";
+  if(!f)return;
+  try{
+    photoBlob=await toJpeg(f);
+    const im=document.createElement("img");im.src=URL.createObjectURL(photoBlob);im.alt="選んだ写真";
+    im.style.cssText="max-width:160px;max-height:120px;border-radius:8px;display:block;margin-bottom:6px";
+    const rm=document.createElement("button");rm.type="button";rm.className="sub";rm.textContent="写真をやめる";rm.style.padding="6px 10px";
+    rm.onclick=()=>{photoBlob=null;$("photo").value="";pv.textContent=""};
+    pv.append(im,rm);
+  }catch(e){photoBlob=null;$("photo").value="";pv.textContent="写真を読み込めませんでした（"+(e&&e.message?e.message:"不明なエラー")+"）。別の写真でお試しください。"}
+});
+
+
+/* ---- 図鑑（ログイン不要：端末の「図鑑コード」で本人を見分けます） ---- */
+const CODE_ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+let memCode=null,Z={map:{},ready:false,err:"",sel:null},codeShown=false;
+function newCode(){const a=new Uint8Array(16);crypto.getRandomValues(a);let s="";for(const b of a)s+=CODE_ALPHA[b%CODE_ALPHA.length];return fmtCode(s)}
+function fmtCode(s){return s.replace(/[^A-Z0-9]/g,"").replace(/(.{4})(?=.)/g,"$1-")}
+function getCode(){
+  if(memCode)return memCode;
+  let c=null;try{c=localStorage.getItem("zukanCode")}catch(e){}
+  if(!c){c=newCode();try{localStorage.setItem("zukanCode",c)}catch(e){}}
+  memCode=c;return c}
+async function hashOf(code){
+  const norm=code.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("gairaishu:"+norm));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+const myHash=()=>hashOf(getCode());
+async function sbCollect(hash){
+  const r=await fetch(SB_URL+"/rest/v1/sightings?select=species,photo_path&collector=eq."+hash+"&order=ts.desc&limit=1000",{headers:SBH});
+  if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+function tally(rows){const m={};rows.forEach(r=>{const o=m[r.species]||(m[r.species]={n:0,photo:false});o.n++;if(r.photo_path){o.photo=true;if(!o.img)o.img=r.photo_path}});return m}
+function saveZ(){try{localStorage.setItem("zukanCache",JSON.stringify(Z.map))}catch(e){}}
+function noteZ(rec){const o=Z.map[rec.species]||(Z.map[rec.species]={n:0,photo:false});o.n++;if(rec.photo){o.photo=true;o.img=rec.photo}saveZ();renderZukan()}
+async function loadZukan(){
+  if(!configured){Z.ready=true;Z.err="";renderZukan();return}
+  try{
+    Z.map=tally(await sbCollect(await myHash()));Z.ready=true;Z.err="";saveZ();
+  }catch(e){
+    try{const c=JSON.parse(localStorage.getItem("zukanCache")||"null");if(c){Z.map=c;Z.ready=true}}catch(_){}
+    Z.err=/HTTP 400/.test(e.message||"")?"図鑑の準備がまだできていません（管理者の方は、setup_zukan.sql を実行してください）。":"図鑑を読み込めませんでした。時間をおいて、開き直してください。"}
+  renderZukan()}
+const COLLECT=SPECIES.filter(s=>s!=="その他");
+function infoNodes(name){
+  const i=SPINFO[name],out=[];if(!i)return out;
+  [["特徴・見分け方",i.look],["暮らし",i.life],["見つけたら",i.act],["豆知識",i.fun]].forEach(([t,v])=>{
+    if(!v)return;const d=document.createElement("div");d.className="sprow";
+    const bt=document.createElement("b");bt.textContent=t+"：";d.append(bt,document.createTextNode(v));out.push(d)});
+  return out}
+function quizNode(name){
+  const i=SPINFO[name];if(!i||!i.q)return null;
+  const box=document.createElement("div");box.className="quizbox";
+  const q=document.createElement("div");q.style.fontWeight="600";q.textContent="クイズ：「"+i.q+"」";
+  const btn=document.createElement("button");btn.type="button";btn.className="sub";btn.textContent="答えを見る";btn.style.marginTop="8px";
+  const ans=document.createElement("div");ans.className="meta";ans.style.marginTop="8px";ans.hidden=true;ans.textContent="答え："+i.a;
+  btn.onclick=()=>{ans.hidden=!ans.hidden;btn.textContent=ans.hidden?"答えを見る":"答えをかくす"};
+  box.append(q,btn,ans);return box}
+function renderZukan(){
+  const g=$("zgrid");if(!g)return;g.textContent="";
+  const found=COLLECT.filter(s=>Z.map[s]).length;
+  $("zprog").textContent=found===COLLECT.length&&COLLECT.length?"🎉 コンプリート！ "+found+" / "+COLLECT.length+" 種類をすべて見つけました":found+" / "+COLLECT.length+" 種類を発見";
+  $("zfill").style.width=(COLLECT.length?found/COLLECT.length*100:0)+"%";
+  $("zerr").textContent=Z.err||"";
+  COLLECT.forEach(s=>{
+    const o=Z.map[s],i=SPINFO[s]||{e:"❓"};
+    const b=document.createElement("button");b.type="button";b.className="zc"+(o?" on":" off")+(Z.sel===s?" sel":"");
+    let em;
+    if(o&&o.img){em=document.createElement("img");em.src=photoUrl(o.img);em.alt=s+"の写真";em.loading="lazy";em.className="zph"}
+    else{em=document.createElement("span");em.className="em";em.textContent=o?i.e:"❔"}
+    const nm=document.createElement("span");nm.className="nm";nm.textContent=s;
+    const st=document.createElement("span");st.className="st";st.textContent=o?"発見 ×"+o.n+(o.photo?" 📷":""):"未発見";
+    b.append(em,nm,st);b.onclick=()=>{Z.sel=s;renderZukan();$("zinfo").scrollIntoView({behavior:"smooth",block:"nearest"})};g.appendChild(b)});
+  const box=$("zinfo");box.textContent="";
+  if(Z.sel){
+    box.hidden=false;const i=SPINFO[Z.sel]||{},o=Z.map[Z.sel];
+    const t=document.createElement("div");t.style.fontWeight="700";t.textContent=Z.sel;
+    if(i.kind){const k=document.createElement("span");k.className="badge";k.textContent=i.kind;t.appendChild(k)}
+    const s=document.createElement("div");s.className="meta";s.style.margin="4px 0 6px";
+    s.textContent=o?"あなたの報告："+o.n+"件"+(o.photo?"（写真つき📷）":""):"まだ見つけていません。見つけたら、報告してみよう！";
+    box.append(t,s);
+    if(o&&o.img)box.appendChild(photoEl(o.img));
+    const qn=quizNode(Z.sel);if(qn)box.appendChild(qn);
+    box.append(...infoNodes(Z.sel))}
+  else box.hidden=true;
+  $("zcodev").textContent=codeShown?getCode():"・・・・・・・・・・・・・・・・";
+  $("zshow").textContent=codeShown?"コードを隠す":"コードを表示"}
+$("zshow").onclick=()=>{codeShown=!codeShown;renderZukan()};
+$("zcopy").onclick=async()=>{
+  const c=getCode();
+  try{await navigator.clipboard.writeText(c);$("zmsg").textContent="コピーしました。メモアプリなどに、保管してください。"}
+  catch(e){codeShown=true;renderZukan();$("zmsg").textContent="コピーできませんでした。表示されたコードを、書き写してください。"}};
+$("zrestb").onclick=async()=>{
+  const raw=$("zrest").value.trim(),norm=raw.toUpperCase().replace(/[^A-Z0-9]/g,""),m=$("zmsg");
+  if(norm.length!==16){m.textContent="コードは、英数字16文字です。もう一度、確かめてください。";return}
+  if(!configured){m.textContent="保存先につながっていないため、戻せません。";return}
+  m.textContent="確認しています…";
+  try{
+    const rows=await sbCollect(await hashOf(norm));
+    if(!rows.length){m.textContent="このコードの報告は見つかりませんでした。コードを確かめてください。";return}
+    memCode=fmtCode(norm);try{localStorage.setItem("zukanCode",memCode)}catch(e){}
+    Z.map=tally(rows);Z.ready=true;Z.err="";saveZ();$("zrest").value="";
+    m.textContent="図鑑を戻しました（"+Object.keys(Z.map).length+"種類）。これ以降の報告も、このコードにつながります。";renderZukan()
+  }catch(e){m.textContent="確認できませんでした（"+(e&&e.message?e.message:"通信エラー")+"）。"}};
+function showView(v){
+  $("view-home").hidden=v!=="home";$("view-main").hidden=v!=="main";$("view-zukan").hidden=v!=="zukan";
+  window.scrollTo(0,0);if(v==="zukan"){renderZukan();loadZukan()}}
+const viewOf=()=>({"#zukan":"zukan","#main":"main"})[location.hash]||"home";
+function go(v){const h="#"+v;if(location.hash===h)showView(v);else location.hash=v}
+window.addEventListener("hashchange",()=>showView(viewOf()));
+showView(viewOf());
 
 render();
-if(configured){reload();setInterval(reload,30000)}
-else{$("status").textContent="※ 設定前のため、この画面内だけで記録されます（保存されません）。"}
+if(configured){reload();setInterval(reload,30000);loadZukan()}
+else{Z.ready=true;$("status").textContent="※ 設定前のため、この画面内だけに表示されます（保存されません）。"}
 </script>
 </body>
 </html>
